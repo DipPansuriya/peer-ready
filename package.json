@@ -1,0 +1,41 @@
+{
+  "name": "peer-ready",
+  "version": "0.1.0",
+  "description": "Find out which packages block a major upgrade (ERESOLVE) and which versions fix them.",
+  "keywords": [
+    "peerDependencies",
+    "ERESOLVE",
+    "upgrade",
+    "eslint",
+    "react",
+    "npm",
+    "pnpm",
+    "yarn"
+  ],
+  "license": "MIT",
+  "author": "Dip Pansuriya",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DipPansuriya/peer-ready.git"
+  },
+  "homepage": "https://github.com/DipPansuriya/peer-ready#readme",
+  "bugs": "https://github.com/DipPansuriya/peer-ready/issues",
+  "type": "module",
+  "bin": {
+    "peer-ready": "bin/peer-ready.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "semver": "^7.8.6"
+  }
+}
