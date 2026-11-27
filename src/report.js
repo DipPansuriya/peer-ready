@@ -13,10 +13,16 @@ export function renderText(report, stream = process.stdout) {
   const label = report.targets.map((t) => `${t.name} ${t.version}`).join(" + ");
 
   for (const t of report.targets) {
-    const from = t.current ? `${t.current} -> ` : "";
-    lines.push(c.bold(`Upgrading ${t.name} ${from}${t.version}`) + c.dim(` (${t.name}@${t.spec})`));
+    const action = t.current ? `Upgrading ${t.name} ${t.current} -> ${t.version}` : `Adding ${t.name} ${t.version}`;
+    const note = t.current ? "" : ", not in this project yet";
+    lines.push(c.bold(action) + c.dim(` (${t.name}@${t.spec}${note})`));
   }
-  lines.push(c.dim(`Checked ${report.results.length} package(s) with a peer dependency on it, using ${report.source}.`));
+  const names = report.targets.map((t) => t.name).join(" or ");
+  lines.push(
+    report.results.length
+      ? c.dim(`Checked ${report.results.length} package(s) with a peer dependency on ${names}, using ${report.source}.`)
+      : c.dim(`No package in this project has a peer dependency on ${names} (checked ${report.source}).`),
+  );
   lines.push("");
 
   const ok = report.results.filter((r) => r.status === "ok");
@@ -70,7 +76,7 @@ export function renderText(report, stream = process.stdout) {
       ),
     );
   }
-  stream.write(`${lines.join("\n")}\n`);
+  stream.write(`${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`);
 }
 
 function overrideField(packageManager) {
