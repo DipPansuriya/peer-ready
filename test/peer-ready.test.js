@@ -146,6 +146,24 @@ test("reads a pnpm node_modules layout", async () => {
   assert.deepEqual(report.commands, ["pnpm add eslint@^10.1.0"]);
 });
 
+test("counts a pnpm package as top level even if a workspace links it first", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "peer-ready-"));
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ devDependencies: { eslint: "catalog:" } }));
+  writeFileSync(join(dir, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
+  const store = join(dir, "node_modules/.pnpm/eslint@9.0.0/node_modules/eslint");
+  mkdirSync(store, { recursive: true });
+  writeFileSync(join(store, "package.json"), JSON.stringify({ name: "eslint", version: "9.0.0" }));
+  const workspace = join(dir, "packages/tool");
+  mkdirSync(join(workspace, "node_modules"), { recursive: true });
+  writeFileSync(join(workspace, "package.json"), JSON.stringify({ name: "@scope/tool", version: "1.0.0" }));
+  symlinkSync(store, join(workspace, "node_modules/eslint"), "junction");
+  mkdirSync(join(dir, "node_modules/@scope"));
+  symlinkSync(workspace, join(dir, "node_modules/@scope/tool"), "junction");
+  symlinkSync(store, join(dir, "node_modules/eslint"), "junction");
+  const report = await run(dir, "eslint@10");
+  assert.equal(report.targets[0].current, "9.0.0");
+});
+
 test("falls back to package.json ranges when nothing is installed", async () => {
   const dir = mkdtempSync(join(tmpdir(), "peer-ready-"));
   writeFileSync(

@@ -51,7 +51,8 @@ function fromLockfile(lock) {
 
 async function fromNodeModules(root) {
   const result = [];
-  const seen = new Set();
+  /** @type {Map<string, ReturnType<typeof installed>>} */
+  const seen = new Map();
 
   async function visit(dir, top) {
     let real;
@@ -60,11 +61,18 @@ async function fromNodeModules(root) {
     } catch {
       return;
     }
-    if (seen.has(real)) return;
-    seen.add(real);
+    if (seen.has(real)) {
+      // pnpm links the same folder from many places; a root link makes it top level.
+      const known = seen.get(real);
+      if (known && top) known.top = true;
+      return;
+    }
+    seen.set(real, null);
     const manifest = await readJson(join(real, "package.json")).catch(() => null);
     if (!manifest?.name || !manifest.version) return;
-    result.push(installed(manifest, top));
+    const pkg = installed(manifest, top);
+    seen.set(real, pkg);
+    result.push(pkg);
     await walk(join(real, "node_modules"), false);
   }
 
