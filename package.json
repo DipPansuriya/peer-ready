@@ -1,6 +1,6 @@
 {
   "name": "peer-ready",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find out which packages block a major upgrade (ERESOLVE) and which versions fix them.",
   "keywords": [
     "peerDependencies",
