@@ -28,6 +28,8 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
+      - name: Reproducible upgrade example
+        run: node examples/major-upgrade/run.js
       - name: Smoke test against the real registry
         run: node bin/peer-ready.js semver@7 || test $? -eq 1
         shell: bash

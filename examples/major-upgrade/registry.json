@@ -1,0 +1,44 @@
+{
+  "example-ui": {
+    "dist-tags": { "latest": "3.0.0" },
+    "versions": {
+      "2.0.0": { "name": "example-ui", "version": "2.0.0" },
+      "3.0.0": { "name": "example-ui", "version": "3.0.0" }
+    }
+  },
+  "example-calendar": {
+    "dist-tags": { "latest": "1.1.0" },
+    "versions": {
+      "1.0.0": {
+        "name": "example-calendar",
+        "version": "1.0.0",
+        "peerDependencies": { "example-ui": "^2" }
+      },
+      "1.1.0": {
+        "name": "example-calendar",
+        "version": "1.1.0",
+        "peerDependencies": { "example-ui": "^2 || ^3" }
+      }
+    }
+  },
+  "example-theme": {
+    "dist-tags": { "latest": "1.0.0" },
+    "versions": {
+      "1.0.0": {
+        "name": "example-theme",
+        "version": "1.0.0",
+        "peerDependencies": { "example-ui": "^2 || ^3" }
+      }
+    }
+  },
+  "example-legacy-widget": {
+    "dist-tags": { "latest": "1.0.0" },
+    "versions": {
+      "1.0.0": {
+        "name": "example-legacy-widget",
+        "version": "1.0.0",
+        "peerDependencies": { "example-ui": "^2" }
+      }
+    }
+  }
+}

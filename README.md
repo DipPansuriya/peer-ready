@@ -51,6 +51,23 @@ It then prints the install command for everything that can be upgraded.
 
 ## Usage
 
+### Reproducible walkthrough
+
+[Plan a UI-framework upgrade without bypassing peer constraints](examples/major-upgrade/)
+uses a synthetic local registry and temporary project. It shows an available
+plugin fix, a blocker that survives that fix, and a revised plan that is ready.
+All statuses and suggested commands are automatically checked.
+
+```sh
+npm ci
+node examples/major-upgrade/run.js
+```
+
+The example itself makes no external network requests; initial dependency
+installation may need the npm registry.
+
+### Your project
+
 ```sh
 npx peer-ready eslint@10                # a major version
 npx peer-ready react@19 react-dom@19    # upgrade several packages together
